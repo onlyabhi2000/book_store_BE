@@ -13,6 +13,7 @@ class User(Base):
     id = Column(Integer , primary_key= True , index= True)
     name = Column(String(50))
     email = Column(String(100),unique=True)
+    password = Column(String(255), nullable=False)
     is_active = Column(Boolean , default= True)
     role = Column(Enum(RoleEnum),nullable= False)
     
