@@ -3,6 +3,9 @@ from app.routers import auth, users
 from app.routers import book_store
 from app.routers import book
 from app.routers import customer
+from app.routers import cart 
+from app.routers import cart_item
+
 
 app = FastAPI()
 
@@ -11,6 +14,8 @@ app.include_router(auth.router)
 app.include_router(users.router)
 app.include_router(book.router)
 app.include_router(customer.router)
+app.include_router(cart.router)
+app.include_router(cart_item.router)
 
 
 #book-store
