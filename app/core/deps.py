@@ -8,6 +8,8 @@ from app.core.security import verify_token
 from app.models.user import User
 from app.crud.user import get_user_by_id
 from app.models.user import RoleEnum
+###
+
 
 security = HTTPBearer()
 
@@ -45,3 +47,5 @@ def get_current_admin(current_user: User = Depends(get_current_user)) -> User:
             detail="Not enough permissions"
         )
     return current_user
+
+

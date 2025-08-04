@@ -11,6 +11,7 @@ class Customer(Base):
     email = Column(String(50))
     phone = Column(String(13) , nullable= False)
     address = Column(String(100))
+    password = Column(String(100), nullable=False)
 
 
 
