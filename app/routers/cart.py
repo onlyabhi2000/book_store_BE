@@ -1,38 +1,3 @@
-# from fastapi import APIRouter, Depends
-# from sqlalchemy.orm import Session
-# from app.schemas.cart import CartCreate, CartOut
-# from app.schemas.response import APIResponse
-# from app.crud import cart as crud_cart
-# from app.core.deps import get_db
-# from fastapi import status, Response
-
-# router = APIRouter(prefix="/cart" , tags=["Cart"])
-
-
-# @router.post("/", response_model=APIResponse[CartOut])
-# def create_cart(response: Response, cart: CartCreate, db: Session = Depends(get_db)):
-#     db_cart = crud_cart.get_cart_by_customer(db, cart.customer_id)
-    
-#     if db_cart:
-#         response.status_code = status.HTTP_409_CONFLICT
-#         return APIResponse(
-#             error_code=1001,
-#             success=False,
-#             message="Cart already exists",
-#             data=db_cart
-#         )
-
-#     new_cart = crud_cart.create_cart(db, cart)
-#     response.status_code = status.HTTP_201_CREATED
-#     return APIResponse(
-#         error_code=0,
-#         success=True,
-#         message="Cart created successfully",
-#         data=new_cart
-#     )
-
-
-
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from app.schemas.cart import CartOut, CartResponse

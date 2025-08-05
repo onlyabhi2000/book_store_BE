@@ -1,24 +1,3 @@
-# from pydantic import BaseModel
-
-# class CartItemCreate(BaseModel):
-#     cart_id: int
-#     book_id: int
-#     quantity: int
-
-# class CartItemUpdate(BaseModel):
-#     quantity: int
-
-# class CartItemOut(BaseModel):
-#     id: int
-#     cart_id: int
-#     book_id: int
-#     quantity: int
-
-#     class Config:
-#         from_attributes = True
-
-
-
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Optional
 
