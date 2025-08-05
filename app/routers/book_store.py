@@ -8,12 +8,6 @@ from app.schemas.response import APIResponse
 router = APIRouter(prefix="/bookstores", tags=["Bookstores"])
 
 
-# @router.post("/", response_model=BookStoreResponse)
-# def create(bookstore: BookStoreCreate, db: Session = Depends(get_db)):
-#     return crud.create_bookstore(db, bookstore)
-
-
-
 @router.post("/", response_model=APIResponse[BookStoreResponse])
 def create(bookstore: BookStoreCreate, db: Session = Depends(get_db)):
     new_store = crud.create_bookstore(db, bookstore)
